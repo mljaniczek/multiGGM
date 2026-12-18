@@ -4,6 +4,7 @@
 .Ruserdata
 .positai
 docs
+CAUDE.md
 # Build outputs
 src/*.o
 src/*.so
