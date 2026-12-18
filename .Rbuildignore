@@ -1,0 +1,13 @@
+^multiGGMr\.Rproj$
+^\.Rproj\.user$
+^\.positai$
+^\.claude$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^\.github$
+^README\.Rmd$
+^\.git$
+^dev$
+^[^/]*\.pdf$
+^[^/]*\.html$

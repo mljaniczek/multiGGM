@@ -1,0 +1,102 @@
+useDynLib(multiGGM, .registration = TRUE)
+importFrom(Rcpp, evalCpp)
+importFrom(stats, dgamma, rgamma, rbeta, runif, rnorm, quantile, cov, fitted)
+importFrom(utils, head, tail)
+import(parallel)
+import(ggplot2)
+importFrom(rlang, .data)
+importFrom(igraph, graph_from_adjacency_matrix, V, "V<-", layout_with_fr)
+importFrom(igraph, plot.igraph)
+
+# Shared with other multiple-GGM packages: defined in ggmtools, re-exported
+# here (see R/reexports.R)
+importFrom(ggmtools, precision_to_pcor, confusion_at_threshold, roc_auc,
+           plot_roc, pip_table, pcor_estimate, edge_index)
+export(pip_table)
+export(pcor_estimate)
+export(edge_index)
+
+# Main fitting function
+export(multiggm_mcmc)
+
+# Simulation
+export(simulate_multiggm)
+export(simulate_multiggm_platform)
+
+# MRF normalizing constant
+export(calc_mrf_logC)
+
+# Matrix utilities
+export(fix_matrix)
+
+# Partial correlation utilities
+export(precision_to_pcor)
+export(posterior_pcor)
+export(posterior_ci)
+export(diff_prob_pcor)
+export(posterior_precision)
+export(edge_counts)
+
+# Edge selection utilities
+export(pip_edges)
+export(pip_diff_edge)
+export(confusion_at_threshold)
+export(roc_auc)
+
+# Differential edges and Bayesian FDR
+export(diff_draws)
+export(diff_summary)
+export(bayes_fdr)
+export(select_diff_edges)
+export(edge_probs)
+export(edge_prob_matrix)
+export(select_edges)
+export(mcmc_diagnostics)
+export(plot_chain_agreement)
+export(node_diff_summary)
+export(diff_count_posterior)
+export(bfdr_qvalues)
+export(compute_waic)
+export(edge_bayes_factors)
+export(fdr_calibration)
+export(posterior_predictive_check)
+export(plot_ppc)
+
+# Visualization
+export(plot_pip_heatmap)
+export(plot_trace)
+export(plot_network)
+export(plot_roc)
+export(plot_recovery)
+
+# S3 methods
+S3method(print, multiggm_fit)
+S3method(print, multiggm_fit_list)
+S3method(summary, multiggm_fit)
+S3method(print, summary.multiggm_fit)
+S3method(coef, multiggm_fit)
+S3method(fitted, multiggm_fit)
+S3method(plot, multiggm_fit)
+S3method(plot, multiggm_fit_list)
+S3method(summary, multiggm_fit_list)
+S3method(print, summary.multiggm_fit_list)
+S3method(coef, multiggm_fit_list)
+S3method(fitted, multiggm_fit_list)
+S3method(print, multiggm_platform_fit)
+S3method(summary, multiggm_platform_fit)
+S3method(print, summary.multiggm_platform_fit)
+S3method(coef, multiggm_platform_fit)
+S3method(fitted, multiggm_platform_fit)
+S3method(print, multiggm_diff_selection)
+S3method(print, multiggm_edge_selection)
+S3method(print, multiggm_diagnostics)
+S3method(print, multiggm_diff_count)
+S3method(print, multiggm_waic)
+S3method(print, multiggm_ppc)
+S3method(print, summary.multiggm_mghs)
+S3method(pip_table, multiggm_fit)
+S3method(pip_table, multiggm_fit_list)
+S3method(pip_table, multiggm_platform_fit)
+S3method(pcor_estimate, multiggm_fit)
+S3method(pcor_estimate, multiggm_fit_list)
+S3method(pcor_estimate, multiggm_platform_fit)
